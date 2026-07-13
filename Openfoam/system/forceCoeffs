@@ -1,0 +1,31 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2512                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+
+forceCoeffs1
+{
+    type            forceCoeffs;
+
+    libs            (forces);
+
+    writeControl    timeStep;
+    writeInterval   1;
+
+    log             yes;
+
+    patches         (aircraft);
+    rho             rhoInf;      // Indicates incompressible
+    rhoInf          1;           // Required when rho = rhoInf
+    liftDir         (0 0 1);
+    dragDir         (0 1 0);
+    CofR            (0 3.0 0);   // Aerodynamic center Y=3.0 m
+    pitchAxis       (1 0 0);
+    magUInf         15.0;        // Flow velocity
+    lRef            1.5;         // MAC = 1.5 m
+    Aref            9.0;         // Half-span Sref = 9.0 m^2
+}
+// ************************************************************************* //

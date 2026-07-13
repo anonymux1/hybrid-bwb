@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# IDE / Editors
+.vscode/
+.idea/
+
+# Database
+*.db
+
+# CAD/3D prints exports
+*.stl
+*.step
+*.stp
+*.f3d
+*.igs
+*.iges
+*.obj
+
+# OpenFOAM files for Hybrid BWB case
+Openfoam/[0-9]*/
+Openfoam/processor*/
+Openfoam/postProcessing/
+Openfoam/constant/polyMesh/
+Openfoam/log.*
+Openfoam/*.foam
+Openfoam/*.OpenFOAM
