@@ -144,15 +144,13 @@ def rebuild_wing(l_wing_comp):
     # 3. Int_B: s=100.0 -> Z = -17.89
     # 4. Kink: s=160.0 -> Z = -13.62
     # 5. Wing Tip: s=690.0 -> Z = -10.03
-    # 6. Winglet Blend End: X = -696.0 -> Z = -4.03
-    # 7. Winglet Tip: X = -746.57 -> Z = 46.54
+    # 6. Winglet Tip: X = -746.57 -> Z = 46.54
     l_wing_stations = [
         {"X": 0.0,     "m": 0.06, "p": 0.4, "t": 0.12, "chord": 410.0, "y_le": 130.0, "z_le": get_gull_wing_z(0.0),     "twist": 0.0,  "f_blend": 1.0,    "name": "Centerline", "reflex": True},
         {"X": -50.0,   "m": 0.05, "p": 0.4, "t": 0.14, "chord": 297.0, "y_le": 214.56, "z_le": get_gull_wing_z(-50.0),   "twist": 0.0,  "f_blend": 0.6875, "name": "Int_A", "reflex": True},
         {"X": -100.0,  "m": 0.04, "p": 0.4, "t": 0.16, "chord": 180.0, "y_le": 290.0, "z_le": get_gull_wing_z(-100.0),  "twist": 0.0,  "f_blend": 0.375,  "name": "Int_B", "reflex": True},
         {"X": -160.0,  "m": 0.00, "p": 0.0, "t": 0.12, "chord": 134.5, "y_le": 314.5, "z_le": get_gull_wing_z(-160.0),  "twist": 0.0,  "f_blend": 0.0,    "name": "Kink", "reflex": False},
         {"X": -690.0,  "m": 0.00, "p": 0.0, "t": 0.10, "chord": 60.0,  "y_le": 470.0, "z_le": get_gull_wing_z(-690.0),  "twist": -3.0, "f_blend": 0.0,    "name": "Tip", "reflex": False},
-        {"X": -696.0,  "m": 0.00, "p": 0.0, "t": 0.10, "chord": 57.52, "y_le": 470.83, "z_le": -4.03,                   "twist": -3.0, "f_blend": 0.0,    "name": "WingletBlend", "reflex": False},
         {"X": -746.57, "m": 0.00, "p": 0.0, "t": 0.10, "chord": 30.0,  "y_le": 480.0,  "z_le": 46.54,                   "twist": -3.0, "f_blend": 0.0,    "name": "WingletTip", "reflex": False}
     ]
     
@@ -223,7 +221,7 @@ def rebuild_wing(l_wing_comp):
     # Loft in sequential pairs to avoid self-intersection near winglet transition
     print("Lofting Wing in sequential pairs...")
     wing_body = None
-    for i in range(6):
+    for i in range(5):
         op = adsk.fusion.FeatureOperations.NewBodyFeatureOperation if i == 0 else adsk.fusion.FeatureOperations.JoinFeatureOperation
         lw_input = lofts_lw.createInput(op)
         lw_input.loftSections.add(l_wing_profiles[i])
