@@ -334,9 +334,9 @@ def run(context=None):
         le_pts = adsk.core.ObjectCollection.create()
         te_pts = adsk.core.ObjectCollection.create()
         
-        for pt in le_world_pts: # All 7 stations
+        for pt in le_world_pts[:5]: # Only stations 0 to 4 (up to Tip)
             le_pts.add(rail_sketch_lw.modelToSketchSpace(pt))
-        for pt in te_world_pts: # All 7 stations
+        for pt in te_world_pts[:5]: # Only stations 0 to 4 (up to Tip)
             te_pts.add(rail_sketch_lw.modelToSketchSpace(pt))
             
         le_rail = rail_sketch_lw.sketchCurves.sketchFittedSplines.add(le_pts)

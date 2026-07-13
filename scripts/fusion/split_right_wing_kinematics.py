@@ -196,8 +196,8 @@ def rebuild_wing(r_wing_comp):
     rail_sketch_rw.name = "Sketch_Right_Wing_Rails"
     rail_sketch_rw.is3DEnabled = True
     le_pts, te_pts = adsk.core.ObjectCollection.create(), adsk.core.ObjectCollection.create()
-    for pt in le_world_pts: le_pts.add(rail_sketch_rw.modelToSketchSpace(pt))
-    for pt in te_world_pts: te_pts.add(rail_sketch_rw.modelToSketchSpace(pt))
+    for pt in le_world_pts[:5]: le_pts.add(rail_sketch_rw.modelToSketchSpace(pt))
+    for pt in te_world_pts[:5]: te_pts.add(rail_sketch_rw.modelToSketchSpace(pt))
     le_rail = rail_sketch_rw.sketchCurves.sketchFittedSplines.add(le_pts)
     le_path = r_wing_comp.features.createPath(le_rail)
     te_rail = rail_sketch_rw.sketchCurves.sketchFittedSplines.add(te_pts)
